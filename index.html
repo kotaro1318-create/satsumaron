@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>さつまろん</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* committed single-world palette: harvest evening, no dark-mode branch */
+:root{
+  --bg-top:#fff3e0;
+  --bg-bot:#ffe3b8;
+  --surface:#fffaf1;
+  --surface-line:rgba(58,38,22,.12);
+  --ink:#3a2616;
+  --ink-soft:#8a6a4c;
+
+  --potato-light:#d98fa0;
+  --potato-mid:#a73b5c;
+  --potato-dark:#6e1f3d;
+  --leaf:#5fa852;
+  --leaf-dark:#3a7a33;
+  --sprout:#ffd54f;
+
+  --fire-core:#ffe08a;
+  --fire-mid:#ff9a33;
+  --fire-outer:#e14e1d;
+  --fire-dark:#8f2a10;
+  --log:#6b4328;
+  --log-dark:#44291a;
+
+  --accent:#e8743b;
+  --accent-ink:#fffaf1;
+  --villain:#c23d14;
+
+  --radius-card:24px;
+  --font-display:'Yusei Magic','M PLUS Rounded 1c',sans-serif;
+  --font-body:'M PLUS Rounded 1c',sans-serif;
+  color-scheme: light;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 500px at 50% -10%, #fff8ec 0%, transparent 60%),
+    linear-gradient(180deg,var(--bg-top),var(--bg-bot) 70%);
+  min-height:100%;
+  line-height:1.7;
+}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;margin:0;text-wrap:balance;}
+p{margin:0;}
+a{color:inherit;}
+img,svg{max-width:100%;}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px;}
+.section{padding:72px 0;}
+.section-head{text-align:center;max-width:620px;margin:0 auto 44px;}
+.section-head .eyebrow{
+  display:inline-block;font-family:var(--font-display);font-size:.8rem;
+  color:var(--accent);background:rgba(232,116,59,.12);
+  padding:6px 16px;border-radius:999px;margin-bottom:14px;letter-spacing:.04em;
+}
+.section-head h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--ink);}
+.section-head p{margin-top:12px;color:var(--ink-soft);font-size:1rem;}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,250,241,.85);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--surface-line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1040px;margin:0 auto;}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:1.15rem;color:var(--potato-mid);}
+.brand .dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(145deg,var(--potato-light),var(--potato-mid));box-shadow:inset -2px -2px 0 rgba(0,0,0,.15);}
+.nav-links{display:flex;gap:6px;}
+.nav-links a{
+  font-size:.92rem;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink-soft);
+  transition:background .15s, color .15s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:rgba(124,74,150,.1);color:var(--potato-mid);}
+.menu-btn{
+  display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;
+  width:40px;height:40px;border:none;border-radius:10px;background:transparent;cursor:pointer;
+  padding:0;touch-action:manipulation;
+}
+.menu-btn:focus-visible{outline:3px solid var(--potato-mid);outline-offset:2px;}
+.menu-btn span{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--potato-mid);transition:transform .2s,opacity .2s;}
+.menu-btn.is-open span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
+.menu-btn.is-open span:nth-child(2){opacity:0;}
+.menu-btn.is-open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
+.mobile-menu{
+  display:flex;flex-direction:column;
+  max-height:0;overflow:hidden;
+  background:var(--surface);border-top:1px solid var(--surface-line);
+  transition:max-height .25s ease;
+}
+.mobile-menu.is-open{max-height:220px;}
+.mobile-menu a{
+  padding:14px 20px;text-decoration:none;color:var(--ink);font-size:1rem;
+  border-bottom:1px solid var(--surface-line);
+}
+.mobile-menu a:last-child{border-bottom:none;}
+.mobile-menu a:active{background:rgba(124,74,150,.08);}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 20px;}
+.hero-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;
+}
+.hero-eyebrow{
+  display:inline-block;font-size:.82rem;color:var(--leaf-dark);background:rgba(95,168,82,.14);
+  padding:6px 14px;border-radius:999px;margin-bottom:18px;
+}
+.hero h1{font-size:clamp(2.4rem,6vw,3.6rem);color:var(--potato-dark);line-height:1.15;}
+.hero h1 span{color:var(--accent);}
+.hero-tagline{margin-top:16px;font-size:1.1rem;color:var(--ink-soft);max-width:46ch;}
+.hero-cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;}
+.btn{
+  font-family:var(--font-body);font-weight:700;font-size:.98rem;
+  border:none;cursor:pointer;border-radius:999px;padding:13px 26px;
+  transition:transform .15s, box-shadow .15s;
+  touch-action:manipulation;
+}
+.btn:focus-visible{outline:3px solid var(--potato-mid);outline-offset:2px;}
+.btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 18px rgba(232,116,59,.35);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(232,116,59,.4);}
+.btn-ghost{background:var(--surface);color:var(--potato-mid);border:1.5px solid var(--surface-line);}
+.btn-ghost:hover{border-color:var(--potato-mid);}
+
+/* ---------- character stage (CSS-drawn illustrations) ---------- */
+.stage-holder{display:flex;justify-content:center;}
+.char-stage{
+  position:relative;width:min(280px,72vw);aspect-ratio:23/28;
+  filter:drop-shadow(0 18px 16px rgba(58,38,22,.18));
+}
+.char-stage.small{width:min(150px,38vw);filter:drop-shadow(0 10px 10px rgba(58,38,22,.16));}
+.char-stage .part{position:absolute;}
+
+/* hero: さつまろん */
+.hero-char .cape{
+  left:8%;top:46%;width:84%;height:50%;
+  background:linear-gradient(180deg,var(--accent),#c85a26);
+  clip-path:polygon(50% 0%, 0% 100%, 100% 100%);
+  opacity:.92;
+}
+.hero-char .body{
+  left:12%;top:16%;width:76%;height:74%;z-index:2;
+  border-radius:50% 50% 46% 46% / 58% 58% 42% 42%;
+  background:linear-gradient(150deg,var(--potato-light) 0%,var(--potato-mid) 55%,var(--potato-dark) 100%);
+  box-shadow:inset -10px -14px 0 rgba(40,20,55,.18), inset 8px 10px 0 rgba(255,255,255,.08);
+  animation:bob 3.6s ease-in-out infinite;
+}
+.hero-char .spot{z-index:3;border-radius:50%;background:rgba(40,16,55,.22);}
+.hero-char .spot1{left:22%;top:30%;width:9%;height:7%;}
+.hero-char .spot2{left:63%;top:46%;width:7%;height:5%;}
+.hero-char .spot3{left:36%;top:64%;width:6%;height:5%;}
+.hero-char .tip{z-index:5;left:41%;top:-9%;width:18%;height:18%;background:linear-gradient(180deg,#fff1b8,var(--sprout));clip-path:polygon(50% 0%,8% 100%,92% 100%);}
+.hero-char .eye{z-index:5;width:11%;height:14%;background:#fffaf1;border-radius:50%;box-shadow:0 0 0 1px rgba(40,20,55,.15);}
+.hero-char .eye1{left:27%;top:42%;}
+.hero-char .eye2{left:62%;top:42%;}
+.hero-char .pupil{z-index:6;width:6%;height:7%;background:#2a1830;border-radius:50%;}
+.hero-char .pupil1{left:30%;top:46%;}
+.hero-char .pupil2{left:65%;top:46%;}
+.hero-char .cheek{z-index:5;width:10%;height:6%;border-radius:50%;background:rgba(255,140,120,.5);filter:blur(1px);}
+.hero-char .cheek1{left:19%;top:56%;}
+.hero-char .cheek2{left:70%;top:56%;}
+.hero-char .mouth{z-index:5;left:41%;top:60%;width:18%;height:10%;border-radius:0 0 50% 50%;background:#2a1830;}
+.hero-char .steam{z-index:1;left:66%;top:2%;width:10%;height:14%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(2px);animation:steam 2.4s ease-in-out infinite;}
+.hero-char .arm{z-index:3;border-radius:46%;background:linear-gradient(160deg,var(--potato-light),var(--potato-mid));box-shadow:inset -4px -4px 0 rgba(40,20,55,.15);}
+.hero-char .arm-left{left:-2%;top:48%;width:16%;height:28%;transform:rotate(18deg);}
+.hero-char .arm-right{left:86%;top:48%;width:16%;height:28%;transform:rotate(-18deg);}
+.hero-char .leg{z-index:1;border-radius:42%;background:linear-gradient(160deg,var(--potato-mid),var(--potato-dark));}
+.hero-char .leg-left{left:27%;top:86%;width:16%;height:16%;}
+.hero-char .leg-right{left:57%;top:86%;width:16%;height:16%;}
+
+/* villain: めらめらオーニ */
+.villain-char .log{z-index:1;background:linear-gradient(90deg,var(--log),var(--log-dark));border-radius:10px;}
+.villain-char .log1{left:14%;top:78%;width:72%;height:12%;transform:rotate(-10deg);}
+.villain-char .log2{left:14%;top:80%;width:72%;height:12%;transform:rotate(12deg);}
+.villain-char .flame{z-index:2;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;}
+.villain-char .flame-outer{
+  left:10%;top:18%;width:80%;height:68%;
+  background:radial-gradient(circle at 50% 70%,var(--fire-mid),var(--fire-outer) 65%, var(--fire-dark) 100%);
+  animation:flicker 2.6s ease-in-out infinite;
+}
+.villain-char .flame-mid{
+  left:20%;top:24%;width:60%;height:52%;
+  background:radial-gradient(circle at 50% 75%,var(--fire-core),var(--fire-mid) 70%);
+  animation:flicker 2.2s ease-in-out infinite reverse;
+}
+.villain-char .brow{z-index:4;width:16%;height:5%;background:#3a1406;border-radius:3px;}
+.villain-char .brow1{left:28%;top:38%;transform:rotate(18deg);}
+.villain-char .brow2{left:56%;top:38%;transform:rotate(-18deg);}
+.villain-char .eye{z-index:4;width:9%;height:10%;background:#fffaf1;border-radius:50% 50% 50% 0;}
+.villain-char .eye1{left:30%;top:44%;}
+.villain-char .eye2{left:60%;top:44%;transform:scaleX(-1);}
+.villain-char .pupil{z-index:5;width:4.5%;height:5%;background:#2a0f04;border-radius:50%;}
+.villain-char .pupil1{left:33%;top:47%;}
+.villain-char .pupil2{left:63%;top:47%;}
+.villain-char .mouth{
+  z-index:4;left:34%;top:56%;width:30%;height:14%;background:#2a0f04;
+  clip-path:polygon(0% 0%,10% 60%,20% 0%,30% 60%,40% 0%,50% 60%,60% 0%,70% 60%,80% 0%,90% 60%,100% 0%,100% 100%,0% 100%);
+}
+.villain-char .arm{z-index:3;border-radius:46%;background:linear-gradient(160deg,var(--fire-mid),var(--fire-outer));}
+.villain-char .arm-left{left:-2%;top:46%;width:16%;height:26%;transform:rotate(25deg);}
+.villain-char .arm-right{left:86%;top:46%;width:16%;height:26%;transform:rotate(-25deg);}
+.villain-char .leg{z-index:3;border-radius:42%;background:linear-gradient(160deg,var(--fire-outer),var(--fire-dark));}
+.villain-char .leg-left{left:30%;top:74%;width:14%;height:16%;}
+.villain-char .leg-right{left:56%;top:74%;width:14%;height:16%;}
+
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+@keyframes steam{0%,100%{opacity:.5;transform:translateY(0) scale(1);}50%{opacity:0;transform:translateY(-14px) scale(1.3);}}
+@keyframes flicker{0%,100%{transform:scaleY(1) skewX(0deg);}50%{transform:scaleY(1.06) skewX(2deg);}}
+
+/* ---------- story strip ---------- */
+.story{background:var(--surface);border-top:1px solid var(--surface-line);border-bottom:1px solid var(--surface-line);}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+.story-text h2{font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--potato-dark);margin-bottom:14px;}
+.story-text p{color:var(--ink-soft);}
+.story-text p + p{margin-top:12px;}
+.story-art{display:flex;justify-content:center;align-items:center;gap:18px;}
+.vs-badge{
+  font-family:var(--font-display);color:var(--villain);font-size:1.1rem;
+  border:2px dashed var(--villain);border-radius:50%;width:52px;height:52px;
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+
+/* ---------- character cards ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.card{
+  background:var(--surface);border:1px solid var(--surface-line);border-radius:var(--radius-card);
+  padding:30px 26px;display:flex;flex-direction:column;gap:18px;
+}
+.card .card-top{display:flex;align-items:center;gap:18px;}
+.card h3{font-size:1.4rem;}
+.card .role{font-size:.85rem;color:var(--ink-soft);margin-top:4px;}
+.card.villain-card{background:linear-gradient(180deg,#fff0e6,var(--surface));border-color:rgba(194,61,20,.2);}
+.catchphrase{
+  font-family:var(--font-display);font-size:1rem;color:var(--villain);
+  background:rgba(194,61,20,.08);border-radius:14px;padding:10px 14px;
+}
+.catchphrase.hero-phrase{color:var(--potato-mid);background:rgba(124,74,150,.08);}
+dl.stats{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:.94rem;}
+dl.stats dt{color:var(--ink-soft);white-space:nowrap;}
+dl.stats dd{margin:0;}
+
+/* ---------- game ---------- */
+.game-section{background:linear-gradient(180deg,#2c1a3a,#4a2a1a);color:#fffaf1;}
+.game-section .section-head h2{color:#fffaf1;}
+.game-section .section-head p{color:#e7cfae;}
+.game-wrap{
+  position:relative;max-width:560px;margin:0 auto;
+  border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg,#3a2550 0%, #5c3420 85%, #3a2410 100%);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 20px 40px rgba(0,0,0,.35);
+}
+.game-hud{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 18px;font-weight:700;font-size:.95rem;letter-spacing:.02em;
+}
+.game-hud span{color:#ffd166;}
+#game-area{position:relative;height:320px;overflow:hidden;cursor:crosshair;touch-action:none;}
+#game-area .ember{position:absolute;top:-8%;border-radius:50%;filter:drop-shadow(0 0 6px rgba(255,150,40,.7));background:radial-gradient(circle at 40% 35%,var(--fire-core),var(--fire-mid) 60%,var(--fire-outer) 100%);}
+#game-area .ember.puff{animation:puff .25s ease forwards;}
+@keyframes puff{to{transform:scale(1.8);opacity:0;}}
+#game-area .ember.gold{background:radial-gradient(circle at 40% 35%,#fff9d6,#ffd54f 55%,#f3a93c 100%);box-shadow:0 0 14px 4px rgba(255,213,79,.6), 0 0 6px rgba(255,150,40,.7);}
+.float-text{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:.95rem;color:#ffd166;text-shadow:0 2px 4px rgba(0,0,0,.45);pointer-events:none;white-space:nowrap;animation:floatUp .7s ease forwards;z-index:5;}
+@keyframes floatUp{0%{opacity:1;transform:translate(-50%,-50%);}100%{opacity:0;transform:translate(-50%,-120%);}}
+.diff-select{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.diff-btn{font-family:var(--font-body);font-weight:700;font-size:.85rem;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#f1e2cc;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;}
+.diff-btn:hover{border-color:#ffd166;transform:translateY(-1px);}
+.diff-btn.is-active{background:#ffd166;color:#3a2410;border-color:#ffd166;}
+.best-score{font-size:.85rem;color:#e7cfae;}
+.hero-mini-wrap{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:88px;transition:transform .12s;}
+.hero-mini-wrap.hit{transform:translateX(-50%) scale(.9) rotate(-4deg);}
+.game-overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  background:rgba(20,10,10,.72);text-align:center;padding:20px;
+}
+.game-overlay h3{font-size:1.4rem;color:#ffd166;}
+.game-overlay p{color:#f1e2cc;max-width:36ch;}
+.game-foot{padding:16px 18px;text-align:center;font-size:.85rem;color:#e7cfae;}
+
+/* ---------- footer ---------- */
+footer{padding:40px 20px;text-align:center;color:var(--ink-soft);font-size:.9rem;}
+footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
+
+@media (max-width:760px){
+  .hero-grid{grid-template-columns:1fr;}
+  .stage-holder{order:-1;}
+  .story .wrap{grid-template-columns:1fr;}
+  .cards{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .menu-btn{display:flex;}
+  .game-hud{flex-wrap:wrap;gap:8px 16px;}
+  .diff-select{gap:6px;}
+  .diff-btn{font-size:.8rem;padding:7px 13px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand"><span class="dot"></span>さつまろん</div>
+    <nav class="nav-links">
+      <a href="#story">ものがたり</a>
+      <a href="#characters">キャラクター</a>
+      <a href="#game">ミニゲーム</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu">
+    <a href="#story">ものがたり</a>
+    <a href="#characters">キャラクター</a>
+    <a href="#game">ミニゲーム</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-eyebrow">畑からうまれた、ほかほかヒーロー</span>
+      <h1>さつまろん、<br><span>参上!</span></h1>
+      <p class="hero-tagline">頭は紫色のさつまいも、こころは焼きたてよりあったかい。畑のみんなを、めらめらオーニの「やきいも攻撃」から守るヒーローです。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#characters">キャラクターを見る</a>
+        <a class="btn btn-ghost" href="#game">ミニゲームで遊ぶ</a>
+      </div>
+    </div>
+    <div class="stage-holder">
+      <div class="char-stage hero-char" aria-hidden="true">
+        <div class="part cape"></div>
+        <div class="part body"></div>
+        <div class="part spot spot1"></div>
+        <div class="part spot spot2"></div>
+        <div class="part spot spot3"></div>
+        <div class="part tip"></div>
+        <div class="part eye eye1"></div>
+        <div class="part eye eye2"></div>
+        <div class="part pupil pupil1"></div>
+        <div class="part pupil pupil2"></div>
+        <div class="part cheek cheek1"></div>
+        <div class="part cheek cheek2"></div>
+        <div class="part mouth"></div>
+        <div class="part steam"></div>
+        <div class="part arm arm-left"></div>
+        <div class="part arm arm-right"></div>
+        <div class="part leg leg-left"></div>
+        <div class="part leg leg-right"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="story-text">
+      <h2>ものがたり</h2>
+      <p>のどかな秋の畑で、すくすく育ったさつまいもの「さつまろん」。ある晩、庭の焚き火から妖しい気配の「めらめらオーニ」が抜け出し、畑にやってきました。</p>
+      <p>オーニの狙いはただひとつ、さつまろんを炙って極上の焼き芋にすること。さつまろんは持ち前の「ほかほかパワー」で湯気をまとい、畑のなかまを守るため、オーニの炎攻撃に立ち向かいます。</p>
+    </div>
+    <div class="story-art">
+      <div class="char-stage small hero-char" aria-hidden="true">
+        <div class="part cape"></div>
+        <div class="part body"></div>
+        <div class="part spot spot1"></div>
+        <div class="part spot spot2"></div>
+        <div class="part tip"></div>
+        <div class="part eye eye1"></div>
+        <div class="part eye eye2"></div>
+        <div class="part pupil pupil1"></div>
+        <div class="part pupil pupil2"></div>
+        <div class="part cheek cheek1"></div>
+        <div class="part cheek cheek2"></div>
+        <div class="part mouth"></div>
+        <div class="part arm arm-left"></div>
+        <div class="part arm arm-right"></div>
+        <div class="part leg leg-left"></div>
+        <div class="part leg leg-right"></div>
+      </div>
+      <span class="vs-badge">VS</span>
+      <div class="char-stage small villain-char" aria-hidden="true">
+        <div class="part log log1"></div>
+        <div class="part log log2"></div>
+        <div class="part flame flame-outer"></div>
+        <div class="part flame flame-mid"></div>
+        <div class="part brow brow1"></div>
+        <div class="part brow brow2"></div>
+        <div class="part eye eye1"></div>
+        <div class="part eye eye2"></div>
+        <div class="part pupil pupil1"></div>
+        <div class="part pupil pupil2"></div>
+        <div class="part mouth"></div>
+        <div class="part arm arm-left"></div>
+        <div class="part arm arm-right"></div>
+        <div class="part leg leg-left"></div>
+        <div class="part leg leg-right"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="characters">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">とうじょうキャラクター</span>
+      <h2>さつまろんと、めらめらオーニ</h2>
+      <p>畑を守るヒーローと、畑を狙う妖怪。性格も目的も正反対のふたりを紹介します。</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-top">
+          <div class="char-stage small hero-char" aria-hidden="true">
+            <div class="part cape"></div>
+            <div class="part body"></div>
+            <div class="part spot spot1"></div>
+            <div class="part spot spot2"></div>
+            <div class="part tip"></div>
+            <div class="part eye eye1"></div>
+            <div class="part eye eye2"></div>
+            <div class="part pupil pupil1"></div>
+            <div class="part pupil pupil2"></div>
+            <div class="part cheek cheek1"></div>
+            <div class="part cheek cheek2"></div>
+            <div class="part mouth"></div>
+            <div class="part arm arm-left"></div>
+            <div class="part arm arm-right"></div>
+            <div class="part leg leg-left"></div>
+            <div class="part leg leg-right"></div>
+          </div>
+          <div>
+            <h3>さつまろん</h3>
+            <p class="role">畑を守る、ほかほかヒーロー</p>
+          </div>
+        </div>
+        <p class="catchphrase hero-phrase">「こわくないよ、ぼくがぽかぽかにしてあげる!」</p>
+        <dl class="stats">
+          <dt>正体</dt><dd>紫のさつまいもから生まれたヒーロー</dd>
+          <dt>性格</dt><dd>明るくて人懐っこい、ちょっと天然</dd>
+          <dt>必殺技</dt><dd>ほかほかパワー(体から湯気を出し、みんなを温めて元気づける)</dd>
+          <dt>好きなもの</dt><dd>畑仕事、日向ぼっこ、土のにおい</dd>
+          <dt>弱点</dt><dd>長く炙られ続けると、本当に焼き芋になってしまう</dd>
+        </dl>
+      </article>
+
+      <article class="card villain-card">
+        <div class="card-top">
+          <div class="char-stage small villain-char" aria-hidden="true">
+            <div class="part log log1"></div>
+            <div class="part log log2"></div>
+            <div class="part flame flame-outer"></div>
+            <div class="part flame flame-mid"></div>
+            <div class="part brow brow1"></div>
+            <div class="part brow brow2"></div>
+            <div class="part eye eye1"></div>
+            <div class="part eye eye2"></div>
+            <div class="part pupil pupil1"></div>
+            <div class="part pupil pupil2"></div>
+            <div class="part mouth"></div>
+            <div class="part arm arm-left"></div>
+            <div class="part arm arm-right"></div>
+            <div class="part leg leg-left"></div>
+            <div class="part leg leg-right"></div>
+          </div>
+          <div>
+            <h3>めらめらオーニ</h3>
+            <p class="role">焚き火からうまれた、やきいも妖怪</p>
+          </div>
+        </div>
+        <p class="catchphrase">「やきいもにしてやる!」</p>
+        <dl class="stats">
+          <dt>正体</dt><dd>庭の焚き火が悪さを覚えて動き出した妖怪</dd>
+          <dt>性格</dt><dd>食いしん坊で単純、すぐ本音を言ってしまう</dd>
+          <dt>必殺技</dt><dd>ごうごうファイヤー(大きな炎を飛ばして炙ろうとする)</dd>
+          <dt>弱点</dt><dd>水と雨。あと、意外と素直で諭されると反省する</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section game-section" id="game">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">ミニゲーム</span>
+      <h2>炎よけゲーム</h2>
+      <p>めらめらオーニが飛ばしてくる炎をクリックして消そう。連続で消すとコンボボーナス、金色の炎は高得点だよ。難易度も選べます!</p>
+    </div>
+    <div class="game-wrap">
+      <div class="game-hud">
+        <div>スコア: <span id="score">0</span></div>
+        <div>コンボ: <span id="combo">0</span></div>
+        <div>のこり: <span id="time">30</span>秒</div>
+        <div>ミス: <span id="misses">0</span> / <span id="max-misses">5</span></div>
+      </div>
+      <div id="game-area">
+        <div class="hero-mini-wrap" id="hero-mini">
+          <div class="char-stage small hero-char" aria-hidden="true">
+            <div class="part cape"></div>
+            <div class="part body"></div>
+            <div class="part spot spot1"></div>
+            <div class="part spot spot2"></div>
+            <div class="part tip"></div>
+            <div class="part eye eye1"></div>
+            <div class="part eye eye2"></div>
+            <div class="part pupil pupil1"></div>
+            <div class="part pupil pupil2"></div>
+            <div class="part cheek cheek1"></div>
+            <div class="part cheek cheek2"></div>
+            <div class="part mouth"></div>
+            <div class="part arm arm-left"></div>
+            <div class="part arm arm-right"></div>
+            <div class="part leg leg-left"></div>
+            <div class="part leg leg-right"></div>
+          </div>
+        </div>
+        <div class="game-overlay" id="game-overlay">
+          <h3>さつまろんを守ろう!</h3>
+          <p>落ちてくる炎をクリックして消そう。連続ヒットでコンボボーナス、金色の炎は3点だよ!</p>
+          <div class="diff-select" id="diff-select" role="group" aria-label="難易度">
+            <button type="button" class="diff-btn" data-diff="easy">かんたん</button>
+            <button type="button" class="diff-btn is-active" data-diff="normal">ふつう</button>
+            <button type="button" class="diff-btn" data-diff="hard">むずかしい</button>
+          </div>
+          <button class="btn btn-primary" id="start-btn">スタート</button>
+          <p class="best-score">さいこうきろく: <span id="best-score">0</span>点</p>
+        </div>
+      </div>
+      <div class="game-foot">クリックで炎を消火 / 難易度を選んでスタート・制限時間30秒</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand"><span class="dot"></span>さつまろん</div>
+  <p>これはオリジナルキャラクターの紹介ページです。</p>
+</footer>
+
+<script>
+(function(){
+  var area = document.getElementById('game-area');
+  var overlay = document.getElementById('game-overlay');
+  var diffSelect = document.getElementById('diff-select');
+  var scoreEl = document.getElementById('score');
+  var comboEl = document.getElementById('combo');
+  var timeEl = document.getElementById('time');
+  var missEl = document.getElementById('misses');
+  var maxMissEl = document.getElementById('max-misses');
+  var bestEl = document.getElementById('best-score');
+  var heroMini = document.getElementById('hero-mini');
+
+  var DIFFS = {
+    easy:   { label: 'かんたん',   spawnMs: 900, minFall: 3200, maxFall: 4600, maxMisses: 8, minSize: 30, maxSize: 54, goldChance: 0.16 },
+    normal: { label: 'ふつう',     spawnMs: 650, minFall: 2200, maxFall: 3600, maxMisses: 5, minSize: 26, maxSize: 48, goldChance: 0.1 },
+    hard:   { label: 'むずかしい', spawnMs: 420, minFall: 1500, maxFall: 2500, maxMisses: 3, minSize: 20, maxSize: 40, goldChance: 0.08 }
+  };
+
+  var BEST_KEY = 'satsumaron_flame_best';
+  var currentDiff = 'normal';
+  var diff = DIFFS[currentDiff];
+  var score, combo, misses, timeLeft, spawnTimer, countdownTimer, running;
+
+  function getBest(){ return Number(localStorage.getItem(BEST_KEY) || 0); }
+
+  function recordBest(v){
+    var prev = getBest();
+    var isNew = v > prev;
+    var best = isNew ? v : prev;
+    if (isNew) localStorage.setItem(BEST_KEY, best);
+    return { best: best, isNew: isNew };
+  }
+
+  function bindDiffButtons(container){
+    Array.prototype.forEach.call(container.querySelectorAll('.diff-btn'), function(btn){
+      btn.addEventListener('click', function(){
+        if (running) return;
+        currentDiff = btn.getAttribute('data-diff');
+        diff = DIFFS[currentDiff];
+        Array.prototype.forEach.call(container.querySelectorAll('.diff-btn'), function(b){ b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        maxMissEl.textContent = diff.maxMisses;
+      });
+    });
+  }
+
+  function reset(){
+    diff = DIFFS[currentDiff];
+    score = 0; combo = 0; misses = 0; timeLeft = 30; running = false;
+    scoreEl.textContent = score;
+    comboEl.textContent = combo;
+    missEl.textContent = misses;
+    maxMissEl.textContent = diff.maxMisses;
+    timeEl.textContent = timeLeft;
+    Array.prototype.forEach.call(area.querySelectorAll('.ember, .float-text'), function(e){ e.remove(); });
+  }
+
+  function showFloatText(text, leftPct, topPct, color){
+    var f = document.createElement('div');
+    f.className = 'float-text';
+    f.textContent = text;
+    f.style.left = leftPct + '%';
+    f.style.top = topPct + '%';
+    if (color) f.style.color = color;
+    area.appendChild(f);
+    setTimeout(function(){ f.remove(); }, 700);
+  }
+
+  function spawnEmber(){
+    var ember = document.createElement('div');
+    var isGold = Math.random() < diff.goldChance;
+    ember.className = 'ember' + (isGold ? ' gold' : '');
+    var size = diff.minSize + Math.random() * (diff.maxSize - diff.minSize);
+    ember.style.width = size + 'px';
+    ember.style.height = size + 'px';
+    var leftPct = 5 + Math.random() * 85;
+    ember.style.left = leftPct + '%';
+    ember.style.top = '-10%';
+    var duration = diff.minFall + Math.random() * (diff.maxFall - diff.minFall);
+    ember.style.transition = 'top ' + duration + 'ms linear';
+    area.appendChild(ember);
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ ember.style.top = '96%'; });
+    });
+
+    var settled = false;
+
+    ember.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      if (settled || !running) return;
+      settled = true;
+      combo++;
+      var gain = isGold ? 3 : 1;
+      score += gain;
+      scoreEl.textContent = score;
+      comboEl.textContent = combo;
+      showFloatText('+' + gain + (isGold ? ' キラリ!' : ''), leftPct, 40, isGold ? '#ffe08a' : '#ffd166');
+      if (combo > 0 && combo % 5 === 0) {
+        score += 5;
+        scoreEl.textContent = score;
+        showFloatText(combo + 'れんぞく ボーナス+5!', leftPct, 18, '#ff9a33');
+      }
+      ember.classList.add('puff');
+      setTimeout(function(){ ember.remove(); }, 260);
+    });
+
+    ember.addEventListener('transitionend', function(){
+      if (settled || !running) { ember.remove(); return; }
+      settled = true;
+      combo = 0;
+      comboEl.textContent = combo;
+      misses++;
+      missEl.textContent = misses;
+      heroMini.classList.add('hit');
+      setTimeout(function(){ heroMini.classList.remove('hit'); }, 150);
+      ember.remove();
+      if (misses >= diff.maxMisses) endGame(false);
+    });
+  }
+
+  function startGame(){
+    reset();
+    running = true;
+    overlay.style.display = 'none';
+    spawnTimer = setInterval(function(){ if (running) spawnEmber(); }, diff.spawnMs);
+    countdownTimer = setInterval(function(){
+      timeLeft--;
+      timeEl.textContent = Math.max(timeLeft, 0);
+      if (timeLeft <= 0) endGame(true);
+    }, 1000);
+  }
+
+  function endGame(cleared){
+    running = false;
+    clearInterval(spawnTimer);
+    clearInterval(countdownTimer);
+    Array.prototype.forEach.call(area.querySelectorAll('.ember, .float-text'), function(e){ e.remove(); });
+    var result = recordBest(score);
+    overlay.innerHTML = '';
+
+    var h3 = document.createElement('h3');
+    var p = document.createElement('p');
+    if (cleared) {
+      h3.textContent = 'まもれた!スコア ' + score + '点';
+      p.textContent = result.isNew ? '新記録達成!さつまろんは焼き芋にならずにすみました。' : 'さつまろんは焼き芋にならずにすみました。もう一度遊んでみる?';
+    } else {
+      h3.textContent = 'あちち…やきいも一歩手前!';
+      p.textContent = 'スコアは ' + score + '点でした。' + (result.isNew ? '新記録です!' : 'もう一度挑戦しよう!');
+    }
+
+    var diffWrap = document.createElement('div');
+    diffWrap.className = 'diff-select';
+    diffWrap.setAttribute('role', 'group');
+    diffWrap.setAttribute('aria-label', '難易度');
+    Object.keys(DIFFS).forEach(function(key){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'diff-btn' + (key === currentDiff ? ' is-active' : '');
+      b.setAttribute('data-diff', key);
+      b.textContent = DIFFS[key].label;
+      diffWrap.appendChild(b);
+    });
+    bindDiffButtons(diffWrap);
+
+    var btn = document.createElement('button');
+    btn.className = 'btn btn-primary';
+    btn.textContent = 'もう一度遊ぶ';
+    btn.addEventListener('click', startGame);
+
+    var bestP = document.createElement('p');
+    bestP.className = 'best-score';
+    bestP.textContent = 'さいこうきろく: ' + result.best + '点';
+
+    overlay.appendChild(h3);
+    overlay.appendChild(p);
+    overlay.appendChild(diffWrap);
+    overlay.appendChild(btn);
+    overlay.appendChild(bestP);
+    overlay.style.display = 'flex';
+  }
+
+  bindDiffButtons(diffSelect);
+  document.getElementById('start-btn').addEventListener('click', startGame);
+  bestEl.textContent = getBest();
+  reset();
+})();
+</script>
+
+<script>
+(function(){
+  var menuBtn = document.getElementById('menu-btn');
+  var mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', function(){
+    var isOpen = mobileMenu.classList.toggle('is-open');
+    menuBtn.classList.toggle('is-open', isOpen);
+    menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  Array.prototype.forEach.call(mobileMenu.querySelectorAll('a'), function(a){
+    a.addEventListener('click', function(){
+      mobileMenu.classList.remove('is-open');
+      menuBtn.classList.remove('is-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
