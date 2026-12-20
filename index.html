@@ -23,6 +23,9 @@
   --leaf:#5fa852;
   --leaf-dark:#3a7a33;
   --sprout:#ffd54f;
+  --spud-light:#f0cf96;
+  --spud-mid:#c89a5c;
+  --spud-dark:#8f6a35;
 
   --fire-core:#ffe08a;
   --fire-mid:#ff9a33;
@@ -98,7 +101,7 @@ header{
   background:var(--surface);border-top:1px solid var(--surface-line);
   transition:max-height .25s ease;
 }
-.mobile-menu.is-open{max-height:220px;}
+.mobile-menu.is-open{max-height:270px;}
 .mobile-menu a{
   padding:14px 20px;text-decoration:none;color:var(--ink);font-size:1rem;
   border-bottom:1px solid var(--surface-line);
@@ -212,6 +215,38 @@ header{
 .villain-char .leg-left{left:30%;top:74%;width:14%;height:16%;}
 .villain-char .leg-right{left:56%;top:74%;width:14%;height:16%;}
 
+/* ally: じゃがいもん */
+.spud-char .body{
+  left:10%;top:22%;width:80%;height:68%;z-index:2;
+  border-radius:54% 46% 52% 48% / 52% 56% 44% 48%;
+  background:linear-gradient(150deg,var(--spud-light) 0%,var(--spud-mid) 55%,var(--spud-dark) 100%);
+  box-shadow:inset -10px -14px 0 rgba(60,40,10,.18), inset 8px 10px 0 rgba(255,255,255,.12);
+  animation:bob 4s ease-in-out infinite;
+}
+.spud-char .lump{z-index:3;border-radius:50%;background:rgba(80,55,20,.16);}
+.spud-char .lump1{left:20%;top:34%;width:10%;height:8%;}
+.spud-char .lump2{left:66%;top:48%;width:8%;height:6%;}
+.spud-char .lump3{left:40%;top:66%;width:7%;height:6%;}
+.spud-char .sprout{z-index:5;border-radius:50%;background:var(--leaf);}
+.spud-char .sprout1{left:34%;top:6%;width:9%;height:9%;}
+.spud-char .sprout2{left:56%;top:2%;width:7%;height:7%;}
+.spud-char .eye{z-index:5;width:11%;height:14%;background:#fffaf1;border-radius:50%;box-shadow:0 0 0 1px rgba(60,40,10,.15);}
+.spud-char .eye1{left:27%;top:42%;}
+.spud-char .eye2{left:62%;top:42%;}
+.spud-char .pupil{z-index:6;width:6%;height:7%;background:#2a1c0a;border-radius:50%;}
+.spud-char .pupil1{left:30%;top:46%;}
+.spud-char .pupil2{left:65%;top:46%;}
+.spud-char .cheek{z-index:5;width:10%;height:6%;border-radius:50%;background:rgba(255,160,110,.4);filter:blur(1px);}
+.spud-char .cheek1{left:19%;top:56%;}
+.spud-char .cheek2{left:70%;top:56%;}
+.spud-char .mouth{z-index:5;left:40%;top:60%;width:20%;height:6%;border-radius:0 0 50% 50% / 0 0 100% 100%;background:#2a1c0a;}
+.spud-char .arm{z-index:3;border-radius:46%;background:linear-gradient(160deg,var(--spud-light),var(--spud-mid));box-shadow:inset -4px -4px 0 rgba(60,40,10,.15);}
+.spud-char .arm-left{left:-2%;top:48%;width:16%;height:26%;transform:rotate(14deg);}
+.spud-char .arm-right{left:86%;top:48%;width:16%;height:26%;transform:rotate(-14deg);}
+.spud-char .leg{z-index:1;border-radius:42%;background:linear-gradient(160deg,var(--spud-mid),var(--spud-dark));}
+.spud-char .leg-left{left:28%;top:82%;width:16%;height:16%;}
+.spud-char .leg-right{left:56%;top:82%;width:16%;height:16%;}
+
 @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
 @keyframes steam{0%,100%{opacity:.5;transform:translateY(0) scale(1);}50%{opacity:0;transform:translateY(-14px) scale(1.3);}}
 @keyframes flicker{0%,100%{transform:scaleY(1) skewX(0deg);}50%{transform:scaleY(1.06) skewX(2deg);}}
@@ -230,7 +265,7 @@ header{
 }
 
 /* ---------- character cards ---------- */
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;}
 .card{
   background:var(--surface);border:1px solid var(--surface-line);border-radius:var(--radius-card);
   padding:30px 26px;display:flex;flex-direction:column;gap:18px;
@@ -244,6 +279,7 @@ header{
   background:rgba(194,61,20,.08);border-radius:14px;padding:10px 14px;
 }
 .catchphrase.hero-phrase{color:var(--potato-mid);background:rgba(124,74,150,.08);}
+.catchphrase.ally-phrase{color:var(--leaf-dark);background:rgba(95,168,82,.12);}
 dl.stats{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:.94rem;}
 dl.stats dt{color:var(--ink-soft);white-space:nowrap;}
 dl.stats dd{margin:0;}
@@ -314,6 +350,35 @@ dl.stats dd{margin:0;}
 .mound-face .tip{display:none;position:absolute;top:-16%;left:50%;width:30%;height:32%;transform:translateX(-50%);background:linear-gradient(180deg,#fff1b8,var(--sprout));clip-path:polygon(50% 0%,10% 100%,90% 100%);}
 .mound-face.hero .tip{display:block;}
 
+/* ---------- taiko rhythm game ---------- */
+.taiko-lane{position:relative;height:160px;overflow:hidden;background:linear-gradient(180deg,#241433,#241910);border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);touch-action:none;}
+.taiko-judge{position:absolute;left:10%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:4px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);z-index:2;pointer-events:none;}
+.taiko-note{position:absolute;top:50%;width:54px;height:54px;transform:translate(-50%,-50%);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.1rem;color:#fffaf1;z-index:1;box-shadow:0 4px 10px rgba(0,0,0,.4);pointer-events:none;}
+.taiko-note.satsuma{background:radial-gradient(circle at 35% 30%,var(--potato-light),var(--potato-mid) 70%,var(--potato-dark));}
+.taiko-note.jaga{background:radial-gradient(circle at 35% 30%,var(--spud-light),var(--spud-mid) 70%,var(--spud-dark));}
+.taiko-note.hit{animation:notePop .2s ease forwards;}
+@keyframes notePop{to{transform:translate(-50%,-50%) scale(1.6);opacity:0;}}
+.taiko-note.missed{animation:noteMiss .25s ease forwards;}
+@keyframes noteMiss{to{transform:translate(-50%,-50%) scale(.6);opacity:0;}}
+.judge-pop{position:absolute;top:30%;transform:translate(-50%,-50%);font-weight:800;font-size:1rem;pointer-events:none;z-index:5;animation:floatUp .6s ease forwards;}
+.taiko-buttons{display:flex;gap:12px;padding:14px 18px;}
+.taiko-btn{flex:1;font-family:var(--font-body);font-weight:700;font-size:.9rem;line-height:1.3;padding:14px 10px;border-radius:16px;border:none;cursor:pointer;color:#fffaf1;touch-action:manipulation;transition:transform .1s;}
+.taiko-btn:active{transform:scale(.95);}
+.taiko-btn small{font-weight:500;opacity:.85;}
+.taiko-btn-satsuma{background:linear-gradient(160deg,var(--potato-light),var(--potato-mid));}
+.taiko-btn-jaga{background:linear-gradient(160deg,var(--spud-light),var(--spud-mid));color:#3a2410;}
+
+/* ---------- typing game ---------- */
+.typing-area{position:relative;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px 20px;}
+.typing-word{font-family:var(--font-display);font-size:2rem;color:#fffaf1;text-align:center;}
+.typing-romaji{font-family:'Courier New',monospace;font-size:1.3rem;letter-spacing:.06em;}
+.typing-romaji .done{color:#9fe08a;}
+.typing-romaji .next{color:#ffd166;text-decoration:underline;}
+.typing-romaji .pending{color:#f1e2cc;opacity:.6;}
+.typing-input{width:min(320px,80%);font-size:1.1rem;padding:10px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fffaf1;text-align:center;touch-action:manipulation;}
+.typing-input:focus{outline:none;border-color:#ffd166;}
+.typing-input.error{animation:shakeWrap .3s;border-color:#ff8a65;}
+
 /* ---------- footer ---------- */
 footer{padding:40px 20px;text-align:center;color:var(--ink-soft);font-size:.9rem;}
 footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
@@ -328,6 +393,12 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
   .game-hud{flex-wrap:wrap;gap:8px 16px;}
   .diff-select{gap:6px;}
   .diff-btn{font-size:.8rem;padding:7px 13px;}
+  .taiko-lane{height:130px;}
+  .taiko-judge{width:48px;height:48px;}
+  .taiko-note{width:42px;height:42px;font-size:.95rem;}
+  .taiko-btn{font-size:.82rem;padding:12px 8px;}
+  .typing-word{font-size:1.5rem;}
+  .typing-romaji{font-size:1.05rem;}
 }
 </style>
 </head>
@@ -341,6 +412,8 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
       <a href="#characters">キャラクター</a>
       <a href="#game">ミニゲーム1</a>
       <a href="#game2">ミニゲーム2</a>
+      <a href="#game3">ミニゲーム3</a>
+      <a href="#game4">ミニゲーム4</a>
     </nav>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="メニューを開く">
       <span></span><span></span><span></span>
@@ -351,6 +424,8 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
     <a href="#characters">キャラクター</a>
     <a href="#game">ミニゲーム1</a>
     <a href="#game2">ミニゲーム2</a>
+    <a href="#game3">ミニゲーム3</a>
+    <a href="#game4">ミニゲーム4</a>
   </nav>
 </header>
 
@@ -396,6 +471,7 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
       <h2>ものがたり</h2>
       <p>のどかな秋の畑で、すくすく育ったさつまいもの「さつまろん」。ある晩、庭の焚き火から妖しい気配の「めらめらオーニ」が抜け出し、畑にやってきました。</p>
       <p>オーニの狙いはただひとつ、さつまろんを炙って極上の焼き芋にすること。さつまろんは持ち前の「ほかほかパワー」で湯気をまとい、畑のなかまを守るため、オーニの炎攻撃に立ち向かいます。</p>
+      <p>そんな時、幼なじみの「じゃがいもん」も助っ人にかけつけます。のんびり屋だけど、いざという時はゴツゴツの体で盾になってくれる頼れる相棒です。</p>
     </div>
     <div class="story-art">
       <div class="char-stage small hero-char" aria-hidden="true">
@@ -442,8 +518,8 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">とうじょうキャラクター</span>
-      <h2>さつまろんと、めらめらオーニ</h2>
-      <p>畑を守るヒーローと、畑を狙う妖怪。性格も目的も正反対のふたりを紹介します。</p>
+      <h2>さつまろんと、なかまたち</h2>
+      <p>畑を守るヒーローと、畑を狙う妖怪、そしてのんびり屋の相棒。性格も目的もさまざまな3人を紹介します。</p>
     </div>
     <div class="cards">
       <article class="card">
@@ -511,6 +587,42 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
           <dt>性格</dt><dd>食いしん坊で単純、すぐ本音を言ってしまう</dd>
           <dt>必殺技</dt><dd>ごうごうファイヤー(大きな炎を飛ばして炙ろうとする)</dd>
           <dt>弱点</dt><dd>水と雨。あと、意外と素直で諭されると反省する</dd>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div class="char-stage small spud-char" aria-hidden="true">
+            <div class="part body"></div>
+            <div class="part lump lump1"></div>
+            <div class="part lump lump2"></div>
+            <div class="part lump lump3"></div>
+            <div class="part sprout sprout1"></div>
+            <div class="part sprout sprout2"></div>
+            <div class="part eye eye1"></div>
+            <div class="part eye eye2"></div>
+            <div class="part pupil pupil1"></div>
+            <div class="part pupil pupil2"></div>
+            <div class="part cheek cheek1"></div>
+            <div class="part cheek cheek2"></div>
+            <div class="part mouth"></div>
+            <div class="part arm arm-left"></div>
+            <div class="part arm arm-right"></div>
+            <div class="part leg leg-left"></div>
+            <div class="part leg leg-right"></div>
+          </div>
+          <div>
+            <h3>じゃがいもん</h3>
+            <p class="role">畑でのんびり、さつまろんの相棒</p>
+          </div>
+        </div>
+        <p class="catchphrase ally-phrase">「あわてない、あわてない。ひとやすみ、ひとやすみ。」</p>
+        <dl class="stats">
+          <dt>正体</dt><dd>畑の隅ですくすく育った、まんまるじゃがいも</dd>
+          <dt>性格</dt><dd>マイペースでのんびり屋。でもいざという時は頼れる力持ち</dd>
+          <dt>必殺技</dt><dd>ゴツゴツブロック(丸くて硬い体を盾にして、なかまを守る)</dd>
+          <dt>好きなもの</dt><dd>昼寝、土のベッド、カレーのにおいをかぐこと</dd>
+          <dt>さつまろんとの関係</dt><dd>幼なじみで一番の相棒。のんびり屋同士、気が合う</dd>
         </dl>
       </article>
     </div>
@@ -613,6 +725,75 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
   </div>
 </section>
 
+<section class="section game-section alt" id="game3">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">ミニゲーム3</span>
+      <h2>でこぼこリズムたいこ</h2>
+      <p>さつまろんとじゃがいもんが音符になって流れてくる、オリジナル曲のリズムゲーム。さつまろんの音符は左クリック、じゃがいもんの音符は右クリックでタイミングよくたたこう!難易度も選べます。携帯の人は下のボタンをタップしてね。</p>
+    </div>
+    <div class="game-wrap">
+      <button class="sound-btn" id="sound-btn-3" type="button" aria-pressed="true" aria-label="音を切り替え">🔊</button>
+      <div class="game-hud">
+        <div>スコア: <span id="t-score">0</span></div>
+        <div>コンボ: <span id="t-combo">0</span></div>
+        <div>Perfect: <span id="t-perfect">0</span></div>
+        <div>Miss: <span id="t-miss">0</span></div>
+      </div>
+      <div class="taiko-lane" id="taiko-lane">
+        <div class="taiko-judge"></div>
+        <div class="game-overlay" id="t-overlay">
+          <h3>でこぼこリズムたいこ</h3>
+          <p>流れてくる音符をタイミングよくたたこう。さつまろんの音符(紫)は左クリック、じゃがいもんの音符(黄土色)は右クリック。曲はすべてオリジナルだよ!</p>
+          <div class="diff-select" id="t-diff-select" role="group" aria-label="難易度">
+            <button type="button" class="diff-btn" data-diff="easy">かんたん</button>
+            <button type="button" class="diff-btn is-active" data-diff="normal">ふつう</button>
+            <button type="button" class="diff-btn" data-diff="hard">むずかしい</button>
+          </div>
+          <button class="btn btn-primary" id="t-start-btn">スタート</button>
+          <p class="best-score">さいこうきろく: <span id="t-best-score">0</span>点</p>
+        </div>
+      </div>
+      <div class="taiko-buttons">
+        <button type="button" class="taiko-btn taiko-btn-satsuma" id="taiko-btn-satsuma">さつまろん<br><small>(左クリック)</small></button>
+        <button type="button" class="taiko-btn taiko-btn-jaga" id="taiko-btn-jaga">じゃがいもん<br><small>(右クリック)</small></button>
+      </div>
+      <div class="game-foot">左右クリック、またはボタンのタップでたたこう</div>
+    </div>
+  </div>
+</section>
+
+<section class="section game-section" id="game4">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">ミニゲーム4</span>
+      <h2>はたけのタイピング</h2>
+      <p>表示されたことばをローマ字で正しく入力しよう!30秒でいくつ入力できるかな?</p>
+    </div>
+    <div class="game-wrap">
+      <button class="sound-btn" id="sound-btn-4" type="button" aria-pressed="true" aria-label="音を切り替え">🔊</button>
+      <div class="game-hud">
+        <div>スコア: <span id="ty-score">0</span></div>
+        <div>コンボ: <span id="ty-combo">0</span></div>
+        <div>のこり: <span id="ty-time">30</span>秒</div>
+        <div>ミス: <span id="ty-miss">0</span></div>
+      </div>
+      <div class="typing-area" id="typing-area">
+        <div class="typing-word" id="typing-word">さつまろん</div>
+        <div class="typing-romaji" id="typing-romaji"></div>
+        <input type="text" class="typing-input" id="typing-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ローマ字を入力" disabled>
+        <div class="game-overlay" id="ty-overlay">
+          <h3>はたけのタイピング</h3>
+          <p>表示されたことばをローマ字で入力しよう。30秒でどれだけスコアを稼げるかな?</p>
+          <button class="btn btn-primary" id="ty-start-btn">スタート</button>
+          <p class="best-score">さいこうきろく: <span id="ty-best-score">0</span>点</p>
+        </div>
+      </div>
+      <div class="game-foot">表示されたローマ字を入力してね</div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="brand"><span class="dot"></span>さつまろん</div>
   <p>これはオリジナルキャラクターの紹介ページです。</p>
@@ -622,6 +803,7 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
 (function(){
   var KEY = 'satsumaron_sound_on';
   var ctx = null;
+  var bgmTimer = null;
   function getCtx(){
     if (!ctx) {
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -686,6 +868,20 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
       src.start(t0);
     } catch (e) {}
   }
+  function startBGM(){
+    if (bgmTimer) return;
+    var pattern = [392.00,440.00,523.25,440.00,392.00,329.63,392.00,523.25];
+    var i = 0;
+    var stepMs = 260;
+    (function step(){
+      if (isOn()) tone(pattern[i % pattern.length], 0.22, 'square', 0.05);
+      i++;
+      bgmTimer = setTimeout(step, stepMs);
+    })();
+  }
+  function stopBGM(){
+    if (bgmTimer) { clearTimeout(bgmTimer); bgmTimer = null; }
+  }
   window.SatsumaronSFX = {
     pop: function(){ tone(520, 0.12, 'triangle', 0.22); tone(780, 0.08, 'sine', 0.12, 0.03); },
     gold: function(){ tone(660,0.09,'triangle',0.22); tone(880,0.09,'triangle',0.2,0.07); tone(1100,0.12,'triangle',0.18,0.14); },
@@ -696,7 +892,11 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
     start: function(){ tone(523,0.1,'triangle',0.2); tone(659,0.1,'triangle',0.2,0.1); tone(784,0.14,'triangle',0.2,0.2); },
     end: function(){ tone(392,0.14,'triangle',0.2); tone(330,0.18,'triangle',0.2,0.14); },
     toggle: function(){ setOn(!isOn()); },
-    isOn: isOn
+    isOn: isOn,
+    startBGM: startBGM,
+    stopBGM: stopBGM,
+    tone: tone,
+    noise: noiseBurst
   };
   syncButtons();
   Array.prototype.forEach.call(document.querySelectorAll('.sound-btn'), function(btn){
@@ -835,6 +1035,7 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
     running = true;
     overlay.style.display = 'none';
     if (SFX) SFX.start();
+    if (SFX) SFX.startBGM();
     spawnTimer = setInterval(function(){ if (running) spawnEmber(); }, diff.spawnMs);
     countdownTimer = setInterval(function(){
       timeLeft--;
@@ -847,6 +1048,7 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
     running = false;
     clearInterval(spawnTimer);
     clearInterval(countdownTimer);
+    if (SFX) SFX.stopBGM();
     Array.prototype.forEach.call(area.querySelectorAll('.ember, .float-text'), function(e){ e.remove(); });
     var result = recordBest(score);
     if (SFX) SFX.end();
@@ -1015,6 +1217,7 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
     running = true;
     overlay.style.display = 'none';
     if (SFX) SFX.start();
+    if (SFX) SFX.startBGM();
     spawnTimer = setInterval(spawnTick, diff.tickMs);
     countdownTimer = setInterval(function(){
       timeLeft--;
@@ -1027,6 +1230,7 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
     running = false;
     clearInterval(spawnTimer);
     clearInterval(countdownTimer);
+    if (SFX) SFX.stopBGM();
     mounds.forEach(hideMound);
     var result = recordBest(score);
     var cleared = score >= diff.clear;
@@ -1076,6 +1280,447 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
 
   bindDiffButtons(diffSelect);
   document.getElementById('w-start-btn').addEventListener('click', startGame);
+  bestEl.textContent = getBest();
+  reset();
+})();
+</script>
+
+<script>
+(function(){
+  var SFX = window.SatsumaronSFX;
+  var lane = document.getElementById('taiko-lane');
+  var overlay = document.getElementById('t-overlay');
+  var diffSelect = document.getElementById('t-diff-select');
+  var scoreEl = document.getElementById('t-score');
+  var comboEl = document.getElementById('t-combo');
+  var perfectEl = document.getElementById('t-perfect');
+  var missEl = document.getElementById('t-miss');
+  var bestEl = document.getElementById('t-best-score');
+  var btnSatsuma = document.getElementById('taiko-btn-satsuma');
+  var btnJaga = document.getElementById('taiko-btn-jaga');
+
+  var BEST_KEY = 'satsumaron_taiko_best';
+  var JUDGE_X = 10;
+  var START_X = 104;
+  var END_X = -10;
+  var MISS_GRACE = 240;
+
+  var DIFFS = {
+    easy:   { label: 'かんたん',   stepMs: 320, travelMs: 2000, perfect: 150, good: 300, loops: 3 },
+    normal: { label: 'ふつう',     stepMs: 250, travelMs: 1800, perfect: 120, good: 240, loops: 4 },
+    hard:   { label: 'むずかしい', stepMs: 190, travelMs: 1500, perfect: 90,  good: 180, loops: 5 }
+  };
+  var currentDiff = 'normal';
+  var diff = DIFFS[currentDiff];
+
+  var PATTERN = ['S','.','J','.','S','S','.','J','S','.','J','.','S','J','S','.','J','.','S','J','S','.','J','.'];
+  var scaleS = [392.00,440.00,523.25,440.00,392.00,440.00,523.25,587.33];
+  var scaleJ = [261.63,293.66,329.63,293.66,261.63,293.66,329.63,246.94];
+  var bassFreqs = [196.00,164.81,130.81,146.83];
+  var BASS_STEP = 8;
+
+  var STEP_MS, TRAVEL_MS, TOTAL_MS, TOTAL_STEPS;
+
+  function bindDiffButtons(container){
+    Array.prototype.forEach.call(container.querySelectorAll('.diff-btn'), function(btn){
+      btn.addEventListener('click', function(){
+        if (running) return;
+        currentDiff = btn.getAttribute('data-diff');
+        diff = DIFFS[currentDiff];
+        Array.prototype.forEach.call(container.querySelectorAll('.diff-btn'), function(b){ b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+      });
+    });
+  }
+
+  function buildBass(){
+    var notes = [];
+    var idx = 0;
+    for (var step = 0; step < TOTAL_STEPS; step += BASS_STEP) {
+      notes.push({ time: step * STEP_MS, freq: bassFreqs[idx % bassFreqs.length], sounded: false });
+      idx++;
+    }
+    return notes;
+  }
+
+  function buildPerc(){
+    var notes = [];
+    for (var step = 0; step < TOTAL_STEPS; step++) {
+      notes.push({ time: step * STEP_MS, sounded: false });
+    }
+    return notes;
+  }
+
+  function buildChart(){
+    var chart = [];
+    var sIdx = 0, jIdx = 0;
+    for (var loop = 0; loop < diff.loops; loop++){
+      for (var step = 0; step < PATTERN.length; step++){
+        var sym = PATTERN[step];
+        if (sym === 'S' || sym === 'J') {
+          var beatIndex = loop * PATTERN.length + step;
+          var type = sym === 'S' ? 'satsuma' : 'jaga';
+          var freq = sym === 'S' ? scaleS[sIdx++ % scaleS.length] : scaleJ[jIdx++ % scaleJ.length];
+          chart.push({ time: beatIndex * STEP_MS, type: type, freq: freq, el: null, sounded: false, resolved: false });
+        }
+      }
+    }
+    return chart;
+  }
+
+  function getBest(){ return Number(localStorage.getItem(BEST_KEY) || 0); }
+  function recordBest(v){
+    var prev = getBest();
+    var isNew = v > prev;
+    var best = isNew ? v : prev;
+    if (isNew) localStorage.setItem(BEST_KEY, best);
+    return { best: best, isNew: isNew };
+  }
+
+  var chart, bassNotes, percNotes, score, combo, perfectCount, missCount, running, startTime, rafId, songEndTime;
+
+  function reset(){
+    diff = DIFFS[currentDiff];
+    STEP_MS = diff.stepMs;
+    TRAVEL_MS = diff.travelMs;
+    TOTAL_MS = TRAVEL_MS * (START_X - END_X) / (START_X - JUDGE_X);
+    TOTAL_STEPS = PATTERN.length * diff.loops;
+    chart = buildChart();
+    bassNotes = buildBass();
+    percNotes = buildPerc();
+    score = 0; combo = 0; perfectCount = 0; missCount = 0; running = false;
+    scoreEl.textContent = score;
+    comboEl.textContent = combo;
+    perfectEl.textContent = perfectCount;
+    missEl.textContent = missCount;
+    Array.prototype.forEach.call(lane.querySelectorAll('.taiko-note, .judge-pop'), function(e){ e.remove(); });
+    songEndTime = TOTAL_STEPS * STEP_MS + MISS_GRACE + 1200;
+  }
+
+  function showJudgePop(text, color){
+    var f = document.createElement('div');
+    f.className = 'judge-pop';
+    f.textContent = text;
+    f.style.left = JUDGE_X + '%';
+    f.style.color = color;
+    lane.appendChild(f);
+    setTimeout(function(){ f.remove(); }, 600);
+  }
+
+  function resolveNote(note, judgeText, color, gain){
+    note.resolved = true;
+    score += gain;
+    scoreEl.textContent = score;
+    if (gain > 0) {
+      combo++;
+      if (judgeText === 'Perfect!') perfectCount++;
+    } else {
+      combo = 0;
+      missCount++;
+    }
+    comboEl.textContent = combo;
+    perfectEl.textContent = perfectCount;
+    missEl.textContent = missCount;
+    showJudgePop(judgeText, color);
+    if (note.el) {
+      note.el.classList.add(gain > 0 ? 'hit' : 'missed');
+      var el = note.el;
+      setTimeout(function(){ el.remove(); }, 260);
+      note.el = null;
+    }
+  }
+
+  function tryHit(type){
+    if (!running) return;
+    var now = performance.now() - startTime;
+    var best = null, bestDiff = Infinity;
+    chart.forEach(function(note){
+      if (note.resolved || note.type !== type) return;
+      var d = Math.abs(now - note.time);
+      if (d <= diff.good && d < bestDiff) { best = note; bestDiff = d; }
+    });
+    if (!best) return;
+    if (SFX) { if (type === 'satsuma') SFX.pop(); else SFX.whack(); }
+    if (bestDiff <= diff.perfect) {
+      resolveNote(best, 'Perfect!', '#ffd166', 100);
+      if (combo > 0 && combo % 10 === 0 && SFX) SFX.combo();
+    } else {
+      resolveNote(best, 'Good', '#9fe08a', 50);
+    }
+  }
+
+  lane.addEventListener('mousedown', function(ev){
+    if (!running) return;
+    if (ev.button === 0) tryHit('satsuma');
+    else if (ev.button === 2) tryHit('jaga');
+  });
+  lane.addEventListener('contextmenu', function(ev){ ev.preventDefault(); });
+  btnSatsuma.addEventListener('click', function(){ tryHit('satsuma'); });
+  btnJaga.addEventListener('click', function(){ tryHit('jaga'); });
+
+  function frame(){
+    if (!running) return;
+    var now = performance.now() - startTime;
+
+    chart.forEach(function(note){
+      if (note.resolved) return;
+      var spawnTime = note.time - TRAVEL_MS;
+      if (now >= spawnTime && !note.el) {
+        var el = document.createElement('div');
+        el.className = 'taiko-note ' + note.type;
+        el.textContent = note.type === 'satsuma' ? 'さ' : 'じ';
+        el.style.left = START_X + '%';
+        el.style.transition = 'left ' + TOTAL_MS + 'ms linear';
+        lane.appendChild(el);
+        note.el = el;
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){ el.style.left = END_X + '%'; });
+        });
+      }
+      if (!note.sounded && now >= note.time) {
+        note.sounded = true;
+        if (SFX) SFX.tone(note.freq, 0.3, note.type === 'satsuma' ? 'triangle' : 'square', 0.15);
+      }
+      if (!note.resolved && now > note.time + MISS_GRACE) {
+        resolveNote(note, 'Miss', '#ff8a65', 0);
+      }
+    });
+
+    bassNotes.forEach(function(b){
+      if (!b.sounded && now >= b.time) {
+        b.sounded = true;
+        if (SFX) SFX.tone(b.freq, 1.6, 'sine', 0.09);
+      }
+    });
+    percNotes.forEach(function(t){
+      if (!t.sounded && now >= t.time) {
+        t.sounded = true;
+        if (SFX) SFX.noise(0.035, 0.05);
+      }
+    });
+
+    if (now >= songEndTime) {
+      endGame();
+      return;
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function startGame(){
+    reset();
+    running = true;
+    overlay.style.display = 'none';
+    if (SFX) SFX.start();
+    startTime = performance.now();
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function endGame(){
+    running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    Array.prototype.forEach.call(lane.querySelectorAll('.taiko-note, .judge-pop'), function(e){ e.remove(); });
+    var result = recordBest(score);
+    if (SFX) SFX.end();
+    overlay.innerHTML = '';
+
+    var h3 = document.createElement('h3');
+    h3.textContent = 'えんそう終了!スコア ' + score + '点';
+    var p = document.createElement('p');
+    p.textContent = 'Perfect ' + perfectCount + '回 / Miss ' + missCount + '回。' + (result.isNew ? '新記録です!' : 'もう一度遊んでみる?');
+
+    var diffWrap = document.createElement('div');
+    diffWrap.className = 'diff-select';
+    diffWrap.setAttribute('role', 'group');
+    diffWrap.setAttribute('aria-label', '難易度');
+    Object.keys(DIFFS).forEach(function(key){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'diff-btn' + (key === currentDiff ? ' is-active' : '');
+      b.setAttribute('data-diff', key);
+      b.textContent = DIFFS[key].label;
+      diffWrap.appendChild(b);
+    });
+    bindDiffButtons(diffWrap);
+
+    var btn = document.createElement('button');
+    btn.className = 'btn btn-primary';
+    btn.id = 't-start-btn';
+    btn.textContent = 'もう一度遊ぶ';
+    btn.addEventListener('click', startGame);
+
+    var bestP = document.createElement('p');
+    bestP.className = 'best-score';
+    bestP.textContent = 'さいこうきろく: ' + result.best + '点';
+
+    overlay.appendChild(h3);
+    overlay.appendChild(p);
+    overlay.appendChild(diffWrap);
+    overlay.appendChild(btn);
+    overlay.appendChild(bestP);
+    overlay.style.display = 'flex';
+  }
+
+  bindDiffButtons(diffSelect);
+  document.getElementById('t-start-btn').addEventListener('click', startGame);
+  bestEl.textContent = getBest();
+  reset();
+})();
+</script>
+
+<script>
+(function(){
+  var SFX = window.SatsumaronSFX;
+  var overlay = document.getElementById('ty-overlay');
+  var scoreEl = document.getElementById('ty-score');
+  var comboEl = document.getElementById('ty-combo');
+  var timeEl = document.getElementById('ty-time');
+  var missEl = document.getElementById('ty-miss');
+  var bestEl = document.getElementById('ty-best-score');
+  var wordEl = document.getElementById('typing-word');
+  var romajiEl = document.getElementById('typing-romaji');
+  var inputEl = document.getElementById('typing-input');
+
+  var BEST_KEY = 'satsumaron_typing_best';
+  var WORDS = [
+    { kana: 'さつまろん', romaji: 'satsumaron' },
+    { kana: 'じゃがいもん', romaji: 'jagaimon' },
+    { kana: 'めらめらオーニ', romaji: 'merameraooni' },
+    { kana: 'ほかほかパワー', romaji: 'hokahokapawaa' },
+    { kana: 'ごうごうファイヤー', romaji: 'gougoufaiyaa' },
+    { kana: 'やきいも', romaji: 'yakiimo' },
+    { kana: 'はたけ', romaji: 'hatake' },
+    { kana: 'たいこ', romaji: 'taiko' },
+    { kana: 'ゴツゴツブロック', romaji: 'gotsugotsuburokku' },
+    { kana: 'なかよし', romaji: 'nakayoshi' },
+    { kana: 'こうげき', romaji: 'kougeki' },
+    { kana: 'でこぼこ', romaji: 'dekoboko' },
+    { kana: 'たたこう', romaji: 'tatakou' },
+    { kana: 'ひとやすみ', romaji: 'hitoyasumi' },
+    { kana: 'リズム', romaji: 'rizumu' }
+  ];
+
+  var score, combo, missCount, timeLeft, countdownTimer, running, current;
+
+  function getBest(){ return Number(localStorage.getItem(BEST_KEY) || 0); }
+  function recordBest(v){
+    var prev = getBest();
+    var isNew = v > prev;
+    var best = isNew ? v : prev;
+    if (isNew) localStorage.setItem(BEST_KEY, best);
+    return { best: best, isNew: isNew };
+  }
+
+  function pickWord(){
+    var w;
+    do {
+      w = WORDS[Math.floor(Math.random() * WORDS.length)];
+    } while (current && w.romaji === current.romaji && WORDS.length > 1);
+    return w;
+  }
+
+  function renderRomaji(){
+    var typed = inputEl.value;
+    var target = current.romaji;
+    var html = '';
+    for (var i = 0; i < target.length; i++) {
+      var cls = i < typed.length ? 'done' : (i === typed.length ? 'next' : 'pending');
+      html += '<span class="' + cls + '">' + target[i] + '</span>';
+    }
+    romajiEl.innerHTML = html;
+  }
+
+  function nextWord(){
+    current = pickWord();
+    wordEl.textContent = current.kana;
+    inputEl.value = '';
+    renderRomaji();
+  }
+
+  function onInput(){
+    if (!running) return;
+    var typed = inputEl.value;
+    var target = current.romaji;
+    if (target.indexOf(typed) !== 0) {
+      inputEl.classList.add('error');
+      missCount++;
+      missEl.textContent = missCount;
+      combo = 0;
+      comboEl.textContent = combo;
+      if (SFX) SFX.oops();
+      inputEl.value = '';
+      renderRomaji();
+      setTimeout(function(){ inputEl.classList.remove('error'); }, 200);
+      return;
+    }
+    renderRomaji();
+    if (typed === target) {
+      combo++;
+      comboEl.textContent = combo;
+      var gain = target.length * 10 + (combo > 0 && combo % 5 === 0 ? 30 : 0);
+      score += gain;
+      scoreEl.textContent = score;
+      if (SFX) { SFX.pop(); if (combo % 5 === 0) SFX.combo(); }
+      nextWord();
+    }
+  }
+
+  function reset(){
+    score = 0; combo = 0; missCount = 0; timeLeft = 30; running = false;
+    scoreEl.textContent = score;
+    comboEl.textContent = combo;
+    missEl.textContent = missCount;
+    timeEl.textContent = timeLeft;
+    current = null;
+    nextWord();
+  }
+
+  function startGame(){
+    reset();
+    running = true;
+    overlay.style.display = 'none';
+    if (SFX) SFX.start();
+    inputEl.disabled = false;
+    inputEl.focus();
+    countdownTimer = setInterval(function(){
+      timeLeft--;
+      timeEl.textContent = Math.max(timeLeft, 0);
+      if (timeLeft <= 0) endGame();
+    }, 1000);
+  }
+
+  function endGame(){
+    running = false;
+    clearInterval(countdownTimer);
+    inputEl.disabled = true;
+    inputEl.blur();
+    var result = recordBest(score);
+    if (SFX) SFX.end();
+    overlay.innerHTML = '';
+
+    var h3 = document.createElement('h3');
+    h3.textContent = 'タイムアップ!スコア ' + score + '点';
+    var p = document.createElement('p');
+    p.textContent = 'ミス ' + missCount + '回。' + (result.isNew ? '新記録です!' : 'もう一度遊んでみる?');
+
+    var btn = document.createElement('button');
+    btn.className = 'btn btn-primary';
+    btn.id = 'ty-start-btn';
+    btn.textContent = 'もう一度遊ぶ';
+    btn.addEventListener('click', startGame);
+
+    var bestP = document.createElement('p');
+    bestP.className = 'best-score';
+    bestP.textContent = 'さいこうきろく: ' + result.best + '点';
+
+    overlay.appendChild(h3);
+    overlay.appendChild(p);
+    overlay.appendChild(btn);
+    overlay.appendChild(bestP);
+    overlay.style.display = 'flex';
+  }
+
+  inputEl.addEventListener('input', onInput);
+  document.getElementById('ty-start-btn').addEventListener('click', startGame);
   bestEl.textContent = getBest();
   reset();
 })();
