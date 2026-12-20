@@ -767,8 +767,8 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">ミニゲーム4</span>
-      <h2>はたけのタイピング</h2>
-      <p>表示されたことばをローマ字で正しく入力しよう!30秒でいくつ入力できるかな?</p>
+      <h2>芋打</h2>
+      <p>表示されたことばをローマ字で正しく入力しよう!制限時間を選んでいくつ入力できるかな?</p>
     </div>
     <div class="game-wrap">
       <button class="sound-btn" id="sound-btn-4" type="button" aria-pressed="true" aria-label="音を切り替え">🔊</button>
@@ -783,8 +783,13 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
         <div class="typing-romaji" id="typing-romaji"></div>
         <input type="text" class="typing-input" id="typing-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ローマ字を入力" disabled>
         <div class="game-overlay" id="ty-overlay">
-          <h3>はたけのタイピング</h3>
-          <p>表示されたことばをローマ字で入力しよう。30秒でどれだけスコアを稼げるかな?</p>
+          <h3>芋打</h3>
+          <p>表示されたことばをローマ字で入力しよう。制限時間を選んでスタート!</p>
+          <div class="diff-select" id="ty-duration-select" role="group" aria-label="制限時間">
+            <button type="button" class="diff-btn is-active" data-duration="s30">30びょう</button>
+            <button type="button" class="diff-btn" data-duration="m1">1ぷん</button>
+            <button type="button" class="diff-btn" data-duration="m5">5ふん</button>
+          </div>
           <button class="btn btn-primary" id="ty-start-btn">スタート</button>
           <p class="best-score">さいこうきろく: <span id="ty-best-score">0</span>点</p>
         </div>
@@ -1582,22 +1587,86 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
 
   var BEST_KEY = 'satsumaron_typing_best';
   var WORDS = [
-    { kana: 'さつまろん', romaji: 'satsumaron' },
-    { kana: 'じゃがいもん', romaji: 'jagaimon' },
-    { kana: 'めらめらオーニ', romaji: 'merameraooni' },
-    { kana: 'ほかほかパワー', romaji: 'hokahokapawaa' },
-    { kana: 'ごうごうファイヤー', romaji: 'gougoufaiyaa' },
-    { kana: 'やきいも', romaji: 'yakiimo' },
-    { kana: 'はたけ', romaji: 'hatake' },
-    { kana: 'たいこ', romaji: 'taiko' },
-    { kana: 'ゴツゴツブロック', romaji: 'gotsugotsuburokku' },
-    { kana: 'なかよし', romaji: 'nakayoshi' },
-    { kana: 'こうげき', romaji: 'kougeki' },
-    { kana: 'でこぼこ', romaji: 'dekoboko' },
-    { kana: 'たたこう', romaji: 'tatakou' },
-    { kana: 'ひとやすみ', romaji: 'hitoyasumi' },
-    { kana: 'リズム', romaji: 'rizumu' }
+    { kana: 'さつまろん', variants: ['satsumaron', 'satumaron'] },
+    { kana: 'じゃがいもん', variants: ['jagaimon'] },
+    { kana: 'めらめらオーニ', variants: ['merameraooni'] },
+    { kana: 'ほかほかパワー', variants: ['hokahokapawaa'] },
+    { kana: 'ごうごうファイヤー', variants: ['gougoufaiyaa'] },
+    { kana: 'やきいも', variants: ['yakiimo'] },
+    { kana: 'はたけ', variants: ['hatake'] },
+    { kana: 'たいこ', variants: ['taiko'] },
+    { kana: 'なかよし', variants: ['nakayoshi', 'nakayosi'] },
+    { kana: 'こうげき', variants: ['kougeki'] },
+    { kana: 'でこぼこ', variants: ['dekoboko'] },
+    { kana: 'たたこう', variants: ['tatakou'] },
+    { kana: 'ひとやすみ', variants: ['hitoyasumi'] },
+    { kana: 'リズム', variants: ['rizumu'] },
+    { kana: 'そら', variants: ['sora'] },
+    { kana: 'くも', variants: ['kumo'] },
+    { kana: 'かぜ', variants: ['kaze'] },
+    { kana: 'みず', variants: ['mizu'] },
+    { kana: 'つち', variants: ['tsuchi', 'tuchi'] },
+    { kana: 'たね', variants: ['tane'] },
+    { kana: 'みどり', variants: ['midori'] },
+    { kana: 'ともだち', variants: ['tomodachi'] },
+    { kana: 'げんき', variants: ['genki'] },
+    { kana: 'えがお', variants: ['egao'] },
+    { kana: 'おんがく', variants: ['ongaku'] },
+    { kana: 'にわ', variants: ['niwa'] },
+    { kana: 'いけ', variants: ['ike'] },
+    { kana: 'はな', variants: ['hana'] },
+    { kana: 'き', variants: ['ki'] },
+    { kana: 'とり', variants: ['tori'] },
+    { kana: 'むし', variants: ['mushi', 'musi'] },
+    { kana: 'ほし', variants: ['hoshi', 'hosi'] },
+    { kana: 'つき', variants: ['tsuki', 'tuki'] },
+    { kana: 'たいよう', variants: ['taiyou'] },
+    { kana: 'あめ', variants: ['ame'] },
+    { kana: 'ゆき', variants: ['yuki'] },
+    { kana: 'にじ', variants: ['niji'] },
+    { kana: 'うみ', variants: ['umi'] },
+    { kana: 'やま', variants: ['yama'] },
+    { kana: 'かわ', variants: ['kawa'] },
+    { kana: 'もり', variants: ['mori'] },
+    { kana: 'いわ', variants: ['iwa'] },
+    { kana: 'すな', variants: ['suna'] },
+    { kana: 'ほのお', variants: ['honoo'] },
+    { kana: 'なつ', variants: ['natsu', 'natu'] },
+    { kana: 'はる', variants: ['haru'] },
+    { kana: 'ふゆ', variants: ['fuyu'] },
+    { kana: 'あき', variants: ['aki'] },
+    { kana: 'さつまろんはげんきです', variants: ['satsumaronhagenkidesu', 'satumaronhagenkidesu'] },
+    { kana: 'はたけはあたたかいです', variants: ['hatakehaatatakaidesu'] },
+    { kana: 'たいこをたたきます', variants: ['taikowotatakimasu'] },
+    { kana: 'みんなでうたいます', variants: ['minnadeutaimasu'] },
+    { kana: 'そらにほしがひかります', variants: ['soranihoshigahikarimasu', 'soranihosigahikarimasu'] },
+    { kana: 'はたけでやさいがそだちます', variants: ['hatakedeyasaigasodachimasu'] },
+    { kana: 'たねからめがでます', variants: ['tanekaramegademasu'] },
+    { kana: 'はたけにはなかさきます', variants: ['hatakenihanakasakimasu'] },
+    { kana: 'みんなでやまにのぼります', variants: ['minnadeyamaninoborimasu'] },
+    { kana: 'うみでおよぎます', variants: ['umideoyogimasu'] },
+    { kana: 'そらからあめがふります', variants: ['sorakaraamegafurimasu'] },
+    { kana: 'もりにとりがいます', variants: ['morinitorigaimasu'] }
   ];
+
+  var DURATIONS = {
+    s30: { label: '30びょう', seconds: 30 },
+    m1:  { label: '1ぷん', seconds: 60 },
+    m5:  { label: '5ふん', seconds: 300 }
+  };
+  var currentDuration = 's30';
+  var durationSelect = document.getElementById('ty-duration-select');
+
+  function bindDurationButtons(container){
+    Array.prototype.forEach.call(container.querySelectorAll('.diff-btn'), function(btn){
+      btn.addEventListener('click', function(){
+        if (running) return;
+        currentDuration = btn.getAttribute('data-duration');
+        Array.prototype.forEach.call(container.querySelectorAll('.diff-btn'), function(b){ b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+      });
+    });
+  }
 
   var score, combo, missCount, timeLeft, countdownTimer, running, current;
 
@@ -1614,13 +1683,13 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
     var w;
     do {
       w = WORDS[Math.floor(Math.random() * WORDS.length)];
-    } while (current && w.romaji === current.romaji && WORDS.length > 1);
+    } while (current && w.kana === current.kana && WORDS.length > 1);
     return w;
   }
 
   function renderRomaji(){
     var typed = inputEl.value;
-    var target = current.romaji;
+    var target = current.variants[0];
     var html = '';
     for (var i = 0; i < target.length; i++) {
       var cls = i < typed.length ? 'done' : (i === typed.length ? 'next' : 'pending');
@@ -1639,8 +1708,8 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
   function onInput(){
     if (!running) return;
     var typed = inputEl.value;
-    var target = current.romaji;
-    if (target.indexOf(typed) !== 0) {
+    var validPrefix = current.variants.some(function(v){ return v.indexOf(typed) === 0; });
+    if (!validPrefix) {
       inputEl.classList.add('error');
       missCount++;
       missEl.textContent = missCount;
@@ -1653,10 +1722,10 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
       return;
     }
     renderRomaji();
-    if (typed === target) {
+    if (current.variants.indexOf(typed) !== -1) {
       combo++;
       comboEl.textContent = combo;
-      var gain = target.length * 10 + (combo > 0 && combo % 5 === 0 ? 30 : 0);
+      var gain = current.variants[0].length * 10 + (combo > 0 && combo % 5 === 0 ? 30 : 0);
       score += gain;
       scoreEl.textContent = score;
       if (SFX) { SFX.pop(); if (combo % 5 === 0) SFX.combo(); }
@@ -1665,7 +1734,7 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
   }
 
   function reset(){
-    score = 0; combo = 0; missCount = 0; timeLeft = 30; running = false;
+    score = 0; combo = 0; missCount = 0; timeLeft = DURATIONS[currentDuration].seconds; running = false;
     scoreEl.textContent = score;
     comboEl.textContent = combo;
     missEl.textContent = missCount;
@@ -1679,6 +1748,7 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
     running = true;
     overlay.style.display = 'none';
     if (SFX) SFX.start();
+    if (SFX) SFX.startBGM();
     inputEl.disabled = false;
     inputEl.focus();
     countdownTimer = setInterval(function(){
@@ -1691,6 +1761,7 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
   function endGame(){
     running = false;
     clearInterval(countdownTimer);
+    if (SFX) SFX.stopBGM();
     inputEl.disabled = true;
     inputEl.blur();
     var result = recordBest(score);
@@ -1701,6 +1772,20 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
     h3.textContent = 'タイムアップ!スコア ' + score + '点';
     var p = document.createElement('p');
     p.textContent = 'ミス ' + missCount + '回。' + (result.isNew ? '新記録です!' : 'もう一度遊んでみる?');
+
+    var durWrap = document.createElement('div');
+    durWrap.className = 'diff-select';
+    durWrap.setAttribute('role', 'group');
+    durWrap.setAttribute('aria-label', '制限時間');
+    Object.keys(DURATIONS).forEach(function(key){
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'diff-btn' + (key === currentDuration ? ' is-active' : '');
+      d.setAttribute('data-duration', key);
+      d.textContent = DURATIONS[key].label;
+      durWrap.appendChild(d);
+    });
+    bindDurationButtons(durWrap);
 
     var btn = document.createElement('button');
     btn.className = 'btn btn-primary';
@@ -1714,6 +1799,7 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
 
     overlay.appendChild(h3);
     overlay.appendChild(p);
+    overlay.appendChild(durWrap);
     overlay.appendChild(btn);
     overlay.appendChild(bestP);
     overlay.style.display = 'flex';
@@ -1721,6 +1807,7 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
 
   inputEl.addEventListener('input', onInput);
   document.getElementById('ty-start-btn').addEventListener('click', startGame);
+  bindDurationButtons(durationSelect);
   bestEl.textContent = getBest();
   reset();
 })();
