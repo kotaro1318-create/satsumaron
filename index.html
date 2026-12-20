@@ -285,6 +285,34 @@ dl.stats dd{margin:0;}
 .game-overlay h3{font-size:1.4rem;color:#ffd166;}
 .game-overlay p{color:#f1e2cc;max-width:36ch;}
 .game-foot{padding:16px 18px;text-align:center;font-size:.85rem;color:#e7cfae;}
+.sound-btn{position:absolute;top:10px;right:10px;z-index:10;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.12);color:#fffaf1;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation;transition:background .15s;}
+.sound-btn:hover{background:rgba(255,255,255,.22);}
+.sound-btn:focus-visible{outline:2px solid #ffd166;outline-offset:2px;}
+.whack-wrap.shake{animation:shakeWrap .3s;}
+@keyframes shakeWrap{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+.whack-area{position:relative;}
+.whack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:20px;}
+.mound{
+  position:relative;aspect-ratio:1;border-radius:50%;cursor:pointer;touch-action:manipulation;
+  background:radial-gradient(ellipse at 50% 38%, #7a5636, #4a331f 72%);
+  box-shadow:inset 0 6px 10px rgba(0,0,0,.35), 0 3px 0 rgba(0,0,0,.2);
+  overflow:hidden;
+}
+.mound.whacked{animation:whackPulse .2s ease;}
+@keyframes whackPulse{0%{transform:scale(1);}50%{transform:scale(.88);}100%{transform:scale(1);}}
+.mound-face{
+  position:absolute;left:50%;bottom:-75%;width:62%;height:62%;border-radius:50%;
+  transform:translateX(-50%);transition:bottom .12s cubic-bezier(.34,1.56,.64,1);
+}
+.mound-face.up{bottom:8%;}
+.mound-face.oni{background:radial-gradient(circle at 35% 30%,var(--fire-core),var(--fire-outer) 70%,var(--fire-dark));box-shadow:0 4px 10px rgba(0,0,0,.4);}
+.mound-face.hero{background:radial-gradient(circle at 35% 30%,var(--potato-light),var(--potato-mid) 70%,var(--potato-dark));box-shadow:0 4px 10px rgba(0,0,0,.4);}
+.mound-face .eye{position:absolute;width:14%;height:14%;background:#2a1830;border-radius:50%;top:36%;}
+.mound-face.oni .eye{background:#2a0f04;}
+.mound-face .eye.l{left:26%;}
+.mound-face .eye.r{right:26%;}
+.mound-face .tip{display:none;position:absolute;top:-16%;left:50%;width:30%;height:32%;transform:translateX(-50%);background:linear-gradient(180deg,#fff1b8,var(--sprout));clip-path:polygon(50% 0%,10% 100%,90% 100%);}
+.mound-face.hero .tip{display:block;}
 
 /* ---------- footer ---------- */
 footer{padding:40px 20px;text-align:center;color:var(--ink-soft);font-size:.9rem;}
@@ -311,7 +339,8 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
     <nav class="nav-links">
       <a href="#story">ものがたり</a>
       <a href="#characters">キャラクター</a>
-      <a href="#game">ミニゲーム</a>
+      <a href="#game">ミニゲーム1</a>
+      <a href="#game2">ミニゲーム2</a>
     </nav>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="メニューを開く">
       <span></span><span></span><span></span>
@@ -320,7 +349,8 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
   <nav class="mobile-menu" id="mobile-menu">
     <a href="#story">ものがたり</a>
     <a href="#characters">キャラクター</a>
-    <a href="#game">ミニゲーム</a>
+    <a href="#game">ミニゲーム1</a>
+    <a href="#game2">ミニゲーム2</a>
   </nav>
 </header>
 
@@ -490,11 +520,12 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
 <section class="section game-section" id="game">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">ミニゲーム</span>
+      <span class="eyebrow">ミニゲーム1</span>
       <h2>炎よけゲーム</h2>
       <p>めらめらオーニが飛ばしてくる炎をクリックして消そう。連続で消すとコンボボーナス、金色の炎は高得点だよ。難易度も選べます!</p>
     </div>
     <div class="game-wrap">
+      <button class="sound-btn" id="sound-btn-1" type="button" aria-pressed="true" aria-label="音を切り替え">🔊</button>
       <div class="game-hud">
         <div>スコア: <span id="score">0</span></div>
         <div>コンボ: <span id="combo">0</span></div>
@@ -539,6 +570,49 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
   </div>
 </section>
 
+<section class="section game-section alt" id="game2">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">ミニゲーム2</span>
+      <h2>オニたたきゲーム</h2>
+      <p>畑の土からひょっこり顔を出すめらめらオーニをタップしてこらしめよう。さつまろんが顔を出したらタップしないでね!</p>
+    </div>
+    <div class="game-wrap whack-wrap">
+      <button class="sound-btn" id="sound-btn-2" type="button" aria-pressed="true" aria-label="音を切り替え">🔊</button>
+      <div class="game-hud">
+        <div>スコア: <span id="w-score">0</span></div>
+        <div>目標: <span id="w-goal">15</span>点</div>
+        <div>のこり: <span id="w-time">30</span>秒</div>
+      </div>
+      <div class="whack-area" id="whack-area">
+        <div class="whack-grid" id="whack-grid">
+          <div class="mound"><div class="mound-face"><span class="eye l"></span><span class="eye r"></span><span class="tip"></span></div></div>
+          <div class="mound"><div class="mound-face"><span class="eye l"></span><span class="eye r"></span><span class="tip"></span></div></div>
+          <div class="mound"><div class="mound-face"><span class="eye l"></span><span class="eye r"></span><span class="tip"></span></div></div>
+          <div class="mound"><div class="mound-face"><span class="eye l"></span><span class="eye r"></span><span class="tip"></span></div></div>
+          <div class="mound"><div class="mound-face"><span class="eye l"></span><span class="eye r"></span><span class="tip"></span></div></div>
+          <div class="mound"><div class="mound-face"><span class="eye l"></span><span class="eye r"></span><span class="tip"></span></div></div>
+          <div class="mound"><div class="mound-face"><span class="eye l"></span><span class="eye r"></span><span class="tip"></span></div></div>
+          <div class="mound"><div class="mound-face"><span class="eye l"></span><span class="eye r"></span><span class="tip"></span></div></div>
+          <div class="mound"><div class="mound-face"><span class="eye l"></span><span class="eye r"></span><span class="tip"></span></div></div>
+        </div>
+        <div class="game-overlay" id="w-overlay">
+          <h3>オニたたきゲームで遊ぼう!</h3>
+          <p>土から顔を出したオーニをタップ!さつまろんが出てきたらガマンしてね。目標点を超えればクリアだよ。</p>
+          <div class="diff-select" id="w-diff-select" role="group" aria-label="難易度">
+            <button type="button" class="diff-btn" data-diff="easy">かんたん</button>
+            <button type="button" class="diff-btn is-active" data-diff="normal">ふつう</button>
+            <button type="button" class="diff-btn" data-diff="hard">むずかしい</button>
+          </div>
+          <button class="btn btn-primary" id="w-start-btn">スタート</button>
+          <p class="best-score">さいこうきろく: <span id="w-best-score">0</span>点</p>
+        </div>
+      </div>
+      <div class="game-foot">タップでこらしめる / 難易度を選んでスタート・目標点を超えてクリア</div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="brand"><span class="dot"></span>さつまろん</div>
   <p>これはオリジナルキャラクターの紹介ページです。</p>
@@ -546,6 +620,94 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
 
 <script>
 (function(){
+  var KEY = 'satsumaron_sound_on';
+  var ctx = null;
+  function getCtx(){
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC();
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function isOn(){
+    var v = localStorage.getItem(KEY);
+    return v === null ? true : v === '1';
+  }
+  function syncButtons(){
+    var on = isOn();
+    Array.prototype.forEach.call(document.querySelectorAll('.sound-btn'), function(btn){
+      btn.textContent = on ? '🔊' : '🔇';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function setOn(on){
+    localStorage.setItem(KEY, on ? '1' : '0');
+    syncButtons();
+  }
+  function tone(freq, dur, type, vol, delay){
+    if (!isOn()) return;
+    try {
+      var c = getCtx();
+      var t0 = c.currentTime + (delay || 0);
+      var osc = c.createOscillator();
+      var gain = c.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0, t0);
+      gain.gain.linearRampToValueAtTime(vol || 0.2, t0 + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    } catch (e) {}
+  }
+  function noiseBurst(dur, vol){
+    if (!isOn()) return;
+    try {
+      var c = getCtx();
+      var t0 = c.currentTime;
+      var bufferSize = Math.floor(c.sampleRate * dur);
+      var buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+      var data = buffer.getChannelData(0);
+      for (var i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+      var src = c.createBufferSource();
+      src.buffer = buffer;
+      var gain = c.createGain();
+      gain.gain.setValueAtTime(vol || 0.2, t0);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+      var filter = c.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 1800;
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(c.destination);
+      src.start(t0);
+    } catch (e) {}
+  }
+  window.SatsumaronSFX = {
+    pop: function(){ tone(520, 0.12, 'triangle', 0.22); tone(780, 0.08, 'sine', 0.12, 0.03); },
+    gold: function(){ tone(660,0.09,'triangle',0.22); tone(880,0.09,'triangle',0.2,0.07); tone(1100,0.12,'triangle',0.18,0.14); },
+    combo: function(){ tone(440,0.08,'square',0.15); tone(660,0.08,'square',0.15,0.08); tone(880,0.1,'square',0.15,0.16); },
+    miss: function(){ noiseBurst(0.18, 0.25); tone(140,0.2,'sawtooth',0.15); },
+    whack: function(){ noiseBurst(0.06, 0.2); tone(300,0.08,'square',0.2); },
+    oops: function(){ tone(220,0.18,'sawtooth',0.22); tone(180,0.22,'sawtooth',0.2,0.1); },
+    start: function(){ tone(523,0.1,'triangle',0.2); tone(659,0.1,'triangle',0.2,0.1); tone(784,0.14,'triangle',0.2,0.2); },
+    end: function(){ tone(392,0.14,'triangle',0.2); tone(330,0.18,'triangle',0.2,0.14); },
+    toggle: function(){ setOn(!isOn()); },
+    isOn: isOn
+  };
+  syncButtons();
+  Array.prototype.forEach.call(document.querySelectorAll('.sound-btn'), function(btn){
+    btn.addEventListener('click', function(){ window.SatsumaronSFX.toggle(); });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var SFX = window.SatsumaronSFX;
   var area = document.getElementById('game-area');
   var overlay = document.getElementById('game-overlay');
   var diffSelect = document.getElementById('diff-select');
@@ -642,10 +804,12 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
       scoreEl.textContent = score;
       comboEl.textContent = combo;
       showFloatText('+' + gain + (isGold ? ' キラリ!' : ''), leftPct, 40, isGold ? '#ffe08a' : '#ffd166');
+      if (SFX) { if (isGold) SFX.gold(); else SFX.pop(); }
       if (combo > 0 && combo % 5 === 0) {
         score += 5;
         scoreEl.textContent = score;
         showFloatText(combo + 'れんぞく ボーナス+5!', leftPct, 18, '#ff9a33');
+        if (SFX) SFX.combo();
       }
       ember.classList.add('puff');
       setTimeout(function(){ ember.remove(); }, 260);
@@ -658,6 +822,7 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
       comboEl.textContent = combo;
       misses++;
       missEl.textContent = misses;
+      if (SFX) SFX.miss();
       heroMini.classList.add('hit');
       setTimeout(function(){ heroMini.classList.remove('hit'); }, 150);
       ember.remove();
@@ -669,6 +834,7 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
     reset();
     running = true;
     overlay.style.display = 'none';
+    if (SFX) SFX.start();
     spawnTimer = setInterval(function(){ if (running) spawnEmber(); }, diff.spawnMs);
     countdownTimer = setInterval(function(){
       timeLeft--;
@@ -683,6 +849,7 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
     clearInterval(countdownTimer);
     Array.prototype.forEach.call(area.querySelectorAll('.ember, .float-text'), function(e){ e.remove(); });
     var result = recordBest(score);
+    if (SFX) SFX.end();
     overlay.innerHTML = '';
 
     var h3 = document.createElement('h3');
@@ -728,6 +895,187 @@ footer .brand{justify-content:center;color:var(--potato-mid);margin-bottom:8px;}
 
   bindDiffButtons(diffSelect);
   document.getElementById('start-btn').addEventListener('click', startGame);
+  bestEl.textContent = getBest();
+  reset();
+})();
+</script>
+
+<script>
+(function(){
+  var SFX = window.SatsumaronSFX;
+  var grid = document.getElementById('whack-grid');
+  var wrapEl = document.querySelector('.whack-wrap');
+  var overlay = document.getElementById('w-overlay');
+  var diffSelect = document.getElementById('w-diff-select');
+  var scoreEl = document.getElementById('w-score');
+  var goalEl = document.getElementById('w-goal');
+  var timeEl = document.getElementById('w-time');
+  var bestEl = document.getElementById('w-best-score');
+
+  var DIFFS = {
+    easy:   { label: 'かんたん',   tickMs: 500, spawnChance: 0.65, minLife: 800, maxLife: 1300, heroChance: 0.12, clear: 8 },
+    normal: { label: 'ふつう',     tickMs: 450, spawnChance: 0.6,  minLife: 650, maxLife: 1100, heroChance: 0.22, clear: 15 },
+    hard:   { label: 'むずかしい', tickMs: 380, spawnChance: 0.55, minLife: 450, maxLife: 800,  heroChance: 0.32, clear: 22 }
+  };
+
+  var BEST_KEY = 'satsumaron_whack_best';
+  var currentDiff = 'normal';
+  var diff = DIFFS[currentDiff];
+  var mounds = Array.prototype.map.call(grid.querySelectorAll('.mound'), function(el){
+    return { el: el, face: el.querySelector('.mound-face'), type: null, timer: null };
+  });
+
+  var score, timeLeft, spawnTimer, countdownTimer, running;
+
+  function getBest(){ return Number(localStorage.getItem(BEST_KEY) || 0); }
+  function recordBest(v){
+    var prev = getBest();
+    var isNew = v > prev;
+    var best = isNew ? v : prev;
+    if (isNew) localStorage.setItem(BEST_KEY, best);
+    return { best: best, isNew: isNew };
+  }
+
+  function bindDiffButtons(container){
+    Array.prototype.forEach.call(container.querySelectorAll('.diff-btn'), function(btn){
+      btn.addEventListener('click', function(){
+        if (running) return;
+        currentDiff = btn.getAttribute('data-diff');
+        diff = DIFFS[currentDiff];
+        Array.prototype.forEach.call(container.querySelectorAll('.diff-btn'), function(b){ b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        goalEl.textContent = diff.clear;
+      });
+    });
+  }
+
+  function hideMound(m){
+    if (m.timer) { clearTimeout(m.timer); m.timer = null; }
+    m.type = null;
+    m.face.classList.remove('up', 'oni', 'hero');
+  }
+
+  function popMound(m){
+    if (m.type) return;
+    var type = Math.random() < (1 - diff.heroChance) ? 'oni' : 'hero';
+    m.type = type;
+    m.face.classList.add('up', type);
+    var life = diff.minLife + Math.random() * (diff.maxLife - diff.minLife);
+    m.timer = setTimeout(function(){ hideMound(m); }, life);
+  }
+
+  function spawnTick(){
+    if (!running) return;
+    var empties = mounds.filter(function(m){ return !m.type; });
+    if (!empties.length) return;
+    if (Math.random() < diff.spawnChance) {
+      popMound(empties[Math.floor(Math.random() * empties.length)]);
+    }
+  }
+
+  function onMoundClick(m){
+    if (!running) return;
+    if (!m.type) return;
+    var type = m.type;
+    hideMound(m);
+    m.el.classList.remove('whacked');
+    void m.el.offsetWidth;
+    m.el.classList.add('whacked');
+    if (type === 'oni') {
+      score++;
+      scoreEl.textContent = score;
+      if (SFX) SFX.whack();
+    } else {
+      score = Math.max(0, score - 3);
+      scoreEl.textContent = score;
+      if (SFX) SFX.oops();
+      if (wrapEl) {
+        wrapEl.classList.remove('shake');
+        void wrapEl.offsetWidth;
+        wrapEl.classList.add('shake');
+      }
+    }
+  }
+
+  mounds.forEach(function(m){
+    m.el.addEventListener('click', function(){ onMoundClick(m); });
+  });
+
+  function reset(){
+    diff = DIFFS[currentDiff];
+    score = 0; timeLeft = 30; running = false;
+    scoreEl.textContent = score;
+    goalEl.textContent = diff.clear;
+    timeEl.textContent = timeLeft;
+    mounds.forEach(hideMound);
+  }
+
+  function startGame(){
+    reset();
+    running = true;
+    overlay.style.display = 'none';
+    if (SFX) SFX.start();
+    spawnTimer = setInterval(spawnTick, diff.tickMs);
+    countdownTimer = setInterval(function(){
+      timeLeft--;
+      timeEl.textContent = Math.max(timeLeft, 0);
+      if (timeLeft <= 0) endGame();
+    }, 1000);
+  }
+
+  function endGame(){
+    running = false;
+    clearInterval(spawnTimer);
+    clearInterval(countdownTimer);
+    mounds.forEach(hideMound);
+    var result = recordBest(score);
+    var cleared = score >= diff.clear;
+    if (SFX) SFX.end();
+    overlay.innerHTML = '';
+
+    var h3 = document.createElement('h3');
+    var p = document.createElement('p');
+    if (cleared) {
+      h3.textContent = 'クリア!スコア ' + score + '点';
+      p.textContent = result.isNew ? '新記録です!オーニもタジタジ。' : '目標の' + diff.clear + '点を達成!畑は守られました。';
+    } else {
+      h3.textContent = 'しっぱい…スコア ' + score + '点';
+      p.textContent = '目標の' + diff.clear + '点に届かなかった。もう一度挑戦しよう!';
+    }
+
+    var diffWrap = document.createElement('div');
+    diffWrap.className = 'diff-select';
+    diffWrap.setAttribute('role', 'group');
+    diffWrap.setAttribute('aria-label', '難易度');
+    Object.keys(DIFFS).forEach(function(key){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'diff-btn' + (key === currentDiff ? ' is-active' : '');
+      b.setAttribute('data-diff', key);
+      b.textContent = DIFFS[key].label;
+      diffWrap.appendChild(b);
+    });
+    bindDiffButtons(diffWrap);
+
+    var btn = document.createElement('button');
+    btn.className = 'btn btn-primary';
+    btn.textContent = 'もう一度遊ぶ';
+    btn.addEventListener('click', startGame);
+
+    var bestP = document.createElement('p');
+    bestP.className = 'best-score';
+    bestP.textContent = 'さいこうきろく: ' + result.best + '点';
+
+    overlay.appendChild(h3);
+    overlay.appendChild(p);
+    overlay.appendChild(diffWrap);
+    overlay.appendChild(btn);
+    overlay.appendChild(bestP);
+    overlay.style.display = 'flex';
+  }
+
+  bindDiffButtons(diffSelect);
+  document.getElementById('w-start-btn').addEventListener('click', startGame);
   bestEl.textContent = getBest();
   reset();
 })();
